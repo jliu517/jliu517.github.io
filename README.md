@@ -10,27 +10,29 @@ A visual portfolio of my recent work.
 
 <div align="center">
 
-<img src="portfolio 1.jpg" width="30%" />
-<img src="portfolio 2.jpg" width="30%" />
-<img src="portfolio 3.jpg" width="30%" />
+<img src="street/thumbs/1.jpg" width="30%" />
+<img src="street/thumbs/2.jpg" width="30%" />
+<img src="street/thumbs/3.jpg" width="30%" />
 
-<img src="portfolio 4.jpg" width="30%" />
-<img src="portfolio 5.jpg" width="30%" />
-<img src="portfolio 6.jpg" width="30%" />
+<img src="street/thumbs/4.jpg" width="30%" />
+<img src="street/thumbs/5.jpg" width="30%" />
+<img src="street/thumbs/6.jpg" width="30%" />
 
-<img src="portfolio 7.jpg" width="30%" />
-<img src="portfolio 8.jpg" width="30%" />
-<img src="portfolio 9.jpg" width="30%" />
+<img src="street/thumbs/7.jpg" width="30%" />
+<img src="street/thumbs/8.jpg" width="30%" />
+<img src="street/thumbs/9.jpg" width="30%" />
 
-<img src="portfolio 10.jpg" width="30%" />
-<img src="portfolio 11.jpg" width="30%" />
-<img src="portfolio 12.jpg" width="30%" />
+<img src="street/thumbs/10.jpg" width="30%" />
+<img src="street/thumbs/11.jpg" width="30%" />
+<img src="street/thumbs/12.jpg" width="30%" />
 
-<img src="portfolio 13.jpg" width="30%" />
-<img src="portfolio 14.jpg" width="30%" />
-<img src="portfolio 15.jpg" width="30%" />
+<img src="street/thumbs/13.jpg" width="30%" />
+<img src="street/thumbs/14.jpg" width="30%" />
+<img src="street/thumbs/15.jpg" width="30%" />
 
-<img src="portfolio 16.jpg" width="30%" />
+<img src="street/thumbs/16.jpg" width="30%" />
+<img src="street/thumbs/17.jpg" width="30%" />
+<img src="street/thumbs/18.jpg" width="30%" />
 
 </div>
 

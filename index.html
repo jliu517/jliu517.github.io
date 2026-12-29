@@ -152,7 +152,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ---------- Portfolio: masonry via CSS columns ---------- */
+  /* ---------- Galleries: masonry via CSS grid + JS row spans ---------- */
 
   .gallery {
     display: grid;
@@ -166,6 +166,8 @@
     margin: 0;
     overflow: hidden;
   }
+
+  .gallery a { display: block; }
 
   .gallery img {
     display: block;
@@ -245,6 +247,67 @@
     }
   }
 
+  /* ---------- Lightbox ---------- */
+
+  html:has(.lightbox[open]) { overflow: hidden; }
+
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: rgba(17, 17, 17, 0.95);
+  }
+
+  /* Holds the photo, and scrolls when it is zoomed in */
+  .lightbox-stage {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    scrollbar-width: none;
+    outline: none;
+  }
+
+  .lightbox-stage::-webkit-scrollbar { display: none; }
+
+  /* --ratio is set per photo, so the thumbnail and full photo display at the same size */
+  .lightbox img {
+    display: block;
+    flex: none;
+    margin: auto;
+    cursor: zoom-in;
+    width: calc(var(--zoom, 1) * min(100vw, 100vh * var(--ratio, 1.5)));
+    width: calc(var(--zoom, 1) * min(100vw, 100dvh * var(--ratio, 1.5)));
+    height: auto;
+    aspect-ratio: var(--ratio, 1.5);
+  }
+
+  .lightbox.zoomed img { cursor: zoom-out; }
+
+  .lightbox button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.5);
+    color: var(--paper);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .lightbox button:hover { background: rgba(17, 17, 17, 0.9); }
+  .lightbox-close { top: 12px; right: 12px; }
+  .lightbox-prev { left: 12px; top: calc(50% - 24px); }
+  .lightbox-next { right: 12px; top: calc(50% - 24px); }
+
   /* ---------- About ---------- */
 
   .about {
@@ -322,7 +385,8 @@
     </div>
 
     <nav class="tabs" id="tabs">
-      <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
+      <button class="tab-btn" data-tab="event">Event</button>
+      <button class="tab-btn active" data-tab="street">Street</button>
       <button class="tab-btn" data-tab="about">About</button>
       <span class="tab-indicator" id="tab-indicator"></span>
     </nav>
@@ -333,25 +397,33 @@
 
 <main>
 
-  <!-- PORTFOLIO -->
-  <section class="view active" id="portfolio">
+  <!-- EVENT: photos from the event folder; make-thumbnails.ps1 prints the lines to paste here -->
+  <section class="view" id="event">
     <div class="gallery">
-      <figure><img src="portfolio 1.jpg" alt="Portfolio image 1" loading="lazy"></figure>
-      <figure><img src="portfolio 2.jpg" alt="Portfolio image 2" loading="lazy"></figure>
-      <figure><img src="portfolio 3.jpg" alt="Portfolio image 3" loading="lazy"></figure>
-      <figure><img src="portfolio 4.jpg" alt="Portfolio image 4" loading="lazy"></figure>
-      <figure><img src="portfolio 5.jpg" alt="Portfolio image 5" loading="lazy"></figure>
-      <figure><img src="portfolio 6.jpg" alt="Portfolio image 6" loading="lazy"></figure>
-      <figure><img src="portfolio 7.jpg" alt="Portfolio image 7" loading="lazy"></figure>
-      <figure><img src="portfolio 8.jpg" alt="Portfolio image 8" loading="lazy"></figure>
-      <figure><img src="portfolio 9.jpg" alt="Portfolio image 9" loading="lazy"></figure>
-      <figure><img src="portfolio 10.jpg" alt="Portfolio image 10" loading="lazy"></figure>
-      <figure><img src="portfolio 11.jpg" alt="Portfolio image 11" loading="lazy"></figure>
-      <figure><img src="portfolio 12.jpg" alt="Portfolio image 12" loading="lazy"></figure>
-      <figure><img src="portfolio 13.jpg" alt="Portfolio image 13" loading="lazy"></figure>
-      <figure><img src="portfolio 14.jpg" alt="Portfolio image 14" loading="lazy"></figure>
-      <figure><img src="portfolio 15.jpg" alt="Portfolio image 15" loading="lazy"></figure>
-      <figure><img src="portfolio 16.jpg" alt="Portfolio image 16" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- STREET -->
+  <section class="view active" id="street">
+    <div class="gallery">
+      <figure><a href="street/1.jpg"><img src="street/thumbs/1.jpg" width="1000" height="663" alt="Portfolio image 1" loading="lazy"></a></figure>
+      <figure><a href="street/2.jpg"><img src="street/thumbs/2.jpg" width="1000" height="857" alt="Portfolio image 2" loading="lazy"></a></figure>
+      <figure><a href="street/3.jpg"><img src="street/thumbs/3.jpg" width="1000" height="667" alt="Portfolio image 3" loading="lazy"></a></figure>
+      <figure><a href="street/4.jpg"><img src="street/thumbs/4.jpg" width="1000" height="1000" alt="Portfolio image 4" loading="lazy"></a></figure>
+      <figure><a href="street/5.jpg"><img src="street/thumbs/5.jpg" width="1000" height="667" alt="Portfolio image 5" loading="lazy"></a></figure>
+      <figure><a href="street/6.jpg"><img src="street/thumbs/6.jpg" width="1000" height="663" alt="Portfolio image 6" loading="lazy"></a></figure>
+      <figure><a href="street/7.jpg"><img src="street/thumbs/7.jpg" width="1000" height="667" alt="Portfolio image 7" loading="lazy"></a></figure>
+      <figure><a href="street/8.jpg"><img src="street/thumbs/8.jpg" width="1000" height="667" alt="Portfolio image 8" loading="lazy"></a></figure>
+      <figure><a href="street/9.jpg"><img src="street/thumbs/9.jpg" width="1000" height="663" alt="Portfolio image 9" loading="lazy"></a></figure>
+      <figure><a href="street/10.jpg"><img src="street/thumbs/10.jpg" width="1000" height="667" alt="Portfolio image 10" loading="lazy"></a></figure>
+      <figure><a href="street/11.jpg"><img src="street/thumbs/11.jpg" width="1000" height="663" alt="Portfolio image 11" loading="lazy"></a></figure>
+      <figure><a href="street/12.jpg"><img src="street/thumbs/12.jpg" width="1000" height="1508" alt="Portfolio image 12" loading="lazy"></a></figure>
+      <figure><a href="street/13.jpg"><img src="street/thumbs/13.jpg" width="1000" height="663" alt="Portfolio image 13" loading="lazy"></a></figure>
+      <figure><a href="street/14.jpg"><img src="street/thumbs/14.jpg" width="1000" height="1167" alt="Portfolio image 14" loading="lazy"></a></figure>
+      <figure><a href="street/15.jpg"><img src="street/thumbs/15.jpg" width="1000" height="663" alt="Portfolio image 15" loading="lazy"></a></figure>
+      <figure><a href="street/16.jpg"><img src="street/thumbs/16.jpg" width="1000" height="663" alt="Portfolio image 16" loading="lazy"></a></figure>
+      <figure><a href="street/17.jpg"><img src="street/thumbs/17.jpg" width="1000" height="663" alt="Portfolio image 17" loading="lazy"></a></figure>
+      <figure><a href="street/18.jpg"><img src="street/thumbs/18.jpg" width="1000" height="663" alt="Portfolio image 18" loading="lazy"></a></figure>
     </div>
   </section>
 
@@ -374,6 +446,13 @@
   <span class="footer-signoff">SEE YOU SPACE COWBOY . . .</span>
 </footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <div class="lightbox-stage"><img alt=""></div>
+  <button class="lightbox-prev" aria-label="Previous photo">&#8592;</button>
+  <button class="lightbox-next" aria-label="Next photo">&#8594;</button>
+  <button class="lightbox-close" aria-label="Close">&#10005;</button>
+</dialog>
+
 <script>
   const buttons = document.querySelectorAll('.tab-btn');
   const views = document.querySelectorAll('.view');
@@ -392,6 +471,8 @@
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
       moveIndicator(btn);
+      // Photos measure 0px while hidden, so re-measure once a gallery is visible
+      resizeAllGridItems();
     });
   });
 
@@ -401,12 +482,11 @@
 
   // ---------- Row-based masonry (CSS Grid + computed row-span) ----------
 
-  const grid = document.querySelector('.gallery');
   const figures = document.querySelectorAll('.gallery figure');
 
   function resizeGridItem(figure) {
     const img = figure.querySelector('img');
-    const rowHeight = parseFloat(window.getComputedStyle(grid).getPropertyValue('grid-auto-rows')) || 1;
+    const rowHeight = parseFloat(window.getComputedStyle(figure.parentElement).getPropertyValue('grid-auto-rows')) || 1;
     const desiredGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 24;
     const itemHeight = img.getBoundingClientRect().height;
     const rowSpan = Math.ceil((itemHeight + desiredGap) / rowHeight);
@@ -423,17 +503,91 @@
     resizeTimer = setTimeout(resizeAllGridItems, 150);
   }
 
-  figures.forEach(figure => {
-    const img = figure.querySelector('img');
-    if (img.complete) {
-      resizeGridItem(figure);
-    } else {
-      img.addEventListener('load', () => resizeGridItem(figure));
-    }
-  });
+  // The width and height attributes give each photo its shape before it loads
+  resizeAllGridItems();
 
   window.addEventListener('load', resizeAllGridItems);
   window.addEventListener('resize', debouncedResize);
+
+  // ---------- Lightbox: click a thumbnail to open the full photo ----------
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxStage = lightbox.querySelector('.lightbox-stage');
+  const lightboxImg = lightbox.querySelector('img');
+  const zoomLevel = 2;
+  let photoLinks = [];   // photos in the gallery being viewed
+  let currentPhoto = 0;
+
+  function setZoom(zoomed) {
+    lightbox.classList.toggle('zoomed', zoomed);
+    lightboxImg.style.setProperty('--zoom', zoomed ? zoomLevel : 1);
+  }
+
+  // Scroll the zoomed photo to match where the pointer is over the unzoomed one
+  function panTo(event) {
+    const along = (pointer, view, size) => {
+      const fitted = size / zoomLevel;
+      const fraction = (pointer - (view - fitted) / 2) / fitted;
+      return Math.min(Math.max(fraction, 0), 1) * (size - view);
+    };
+    lightboxStage.scrollLeft = along(event.clientX, lightboxStage.clientWidth, lightboxImg.offsetWidth);
+    lightboxStage.scrollTop = along(event.clientY, lightboxStage.clientHeight, lightboxImg.offsetHeight);
+  }
+
+  function showPhoto(index) {
+    setZoom(false);
+    currentPhoto = (index + photoLinks.length) % photoLinks.length;
+    const link = photoLinks[currentPhoto];
+    const thumb = link.querySelector('img');
+
+    // Show the thumbnail right away, then swap in the full photo once it has loaded
+    lightboxImg.style.setProperty('--ratio', thumb.getAttribute('width') / thumb.getAttribute('height'));
+    lightboxImg.src = thumb.src;
+    lightboxImg.alt = thumb.alt;
+
+    const full = new Image();
+    full.onload = () => {
+      if (lightbox.open && photoLinks[currentPhoto] === link) lightboxImg.src = full.src;
+    };
+    full.src = link.href;
+  }
+
+  document.querySelectorAll('.gallery a').forEach(link => {
+    link.addEventListener('click', event => {
+      // Let ctrl/cmd/shift-click open the photo in a new tab or window as usual
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      photoLinks = [...link.closest('.gallery').querySelectorAll('a')];
+      lightbox.showModal();
+      showPhoto(photoLinks.indexOf(link));
+    });
+  });
+
+  lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(currentPhoto - 1));
+  lightbox.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(currentPhoto + 1));
+  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+
+  // Clicking the photo zooms in or out
+  lightboxImg.addEventListener('click', event => {
+    setZoom(!lightbox.classList.contains('zoomed'));
+    if (lightbox.classList.contains('zoomed')) panTo(event);
+  });
+
+  // While zoomed, the photo follows the mouse; on touch screens, dragging scrolls it
+  lightboxStage.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && lightbox.classList.contains('zoomed')) panTo(event);
+  });
+
+  // Clicking the background closes it; Esc is handled by <dialog>
+  lightboxStage.addEventListener('click', event => {
+    if (event.target === lightboxStage) lightbox.close();
+  });
+
+  lightbox.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') event.preventDefault();
+    if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+    if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+  });
 </script>
 
 </body>
