@@ -281,8 +281,8 @@
     flex: none;
     margin: auto;
     cursor: zoom-in;
-    width: calc(var(--zoom, 1) * min(100vw, 100vh * var(--ratio, 1.5)));
-    width: calc(var(--zoom, 1) * min(100vw, 100dvh * var(--ratio, 1.5)));
+    width: calc(var(--zoom, 1) * min(100vw - 2 * var(--side, 0px), 100vh * var(--ratio, 1.5)));
+    width: calc(var(--zoom, 1) * min(100vw - 2 * var(--side, 0px), 100dvh * var(--ratio, 1.5)));
     height: auto;
     aspect-ratio: var(--ratio, 1.5);
   }
@@ -430,9 +430,7 @@
   <!-- ABOUT -->
   <section class="view" id="about"> 
     <div class="about"> 
-    <p> I'm a street/travel photographer currently based in NYC, previously Seattle. 
-      Most of my work is on 35mm film, occasionally digital as of late. 
-    </p> 
+    <p>I'm Jon, a NYC-based photographer. I shoot concerts and events, but my personal work is on the street, both 35mm film and digital. Feel free to email or DM me if you want me to shoot your show.</p>
       <h2>Contact</h2> 
       <ul> <li><a href="mailto:jonathanliu517@gmail.com">Email</a>
       </li> <li><a href="https://instagram.com/jliu517">Instagram</a></li> </ul> 
@@ -541,7 +539,9 @@
     const thumb = link.querySelector('img');
 
     // Show the thumbnail right away, then swap in the full photo once it has loaded
-    lightboxImg.style.setProperty('--ratio', thumb.getAttribute('width') / thumb.getAttribute('height'));
+    const ratio = thumb.getAttribute('width') / thumb.getAttribute('height');
+    lightboxImg.style.setProperty('--ratio', ratio);
+    lightboxImg.style.setProperty('--side', ratio > 1 ? '5vw' : '0px');   // side padding for landscape photos
     lightboxImg.src = thumb.src;
     lightboxImg.alt = thumb.alt;
 
