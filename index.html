@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Jon Liu - Photography</title>
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   @font-face {
     font-family: "Cheltenham Condensed";
@@ -269,6 +271,7 @@
     width: 100%;
     height: 100%;
     overflow: auto;
+    overscroll-behavior: contain;
     scrollbar-width: none;
     outline: none;
   }
@@ -398,7 +401,7 @@
 <main>
 
   <!-- EVENT: photos from the event folder; make-thumbnails.ps1 prints the lines to paste here -->
-  <section class="view" id="event">
+  <section class="view" id="view-event">
     <div class="gallery">
       <figure><a href="event/1.jpg"><img src="event/thumbs/1.jpg" width="1000" height="1500" alt="Event image 1" loading="lazy"></a></figure>
       <figure><a href="event/2.jpg"><img src="event/thumbs/2.jpg" width="1000" height="667" alt="Event image 2" loading="lazy"></a></figure>
@@ -409,7 +412,7 @@
   </section>
 
   <!-- STREET -->
-  <section class="view active" id="street">
+  <section class="view active" id="view-street">
     <div class="gallery">
       <figure><a href="street/1.jpg"><img src="street/thumbs/1.jpg" width="1000" height="857" alt="Portfolio image 1" loading="lazy"></a></figure>
       <figure><a href="street/2.jpg"><img src="street/thumbs/2.jpg" width="1000" height="667" alt="Portfolio image 2" loading="lazy"></a></figure>
@@ -433,7 +436,7 @@
   </section>
 
   <!-- ABOUT -->
-  <section class="view" id="about"> 
+  <section class="view" id="view-about"> 
     <div class="about"> 
     <p>I'm Jon, a photographer in NYC. I shoot concerts and events, and when I'm not doing that, I'm out shooting on the street. I use both 35mm film and digital. If you want me to shoot your show, email or DM me.</p>
       <h2>Contact</h2> 
@@ -466,18 +469,28 @@
     indicator.style.width = btn.offsetWidth + 'px';
   }
 
+  // Each tab has its own address, such as /#event, so it can be linked to directly
+  function showTab(name) {
+    const btn = [...buttons].find(b => b.dataset.tab === name) || document.querySelector('[data-tab="street"]');
+    if (lightbox.open) lightbox.close();
+
+    buttons.forEach(b => b.classList.toggle('active', b === btn));
+    views.forEach(v => v.classList.toggle('active', v.id === 'view-' + btn.dataset.tab));
+    moveIndicator(btn);
+    // Photos measure 0px while hidden, so re-measure once a gallery is visible
+    resizeAllGridItems();
+  }
+
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      views.forEach(v => v.classList.remove('active'));
-
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-      moveIndicator(btn);
-      // Photos measure 0px while hidden, so re-measure once a gallery is visible
-      resizeAllGridItems();
+      if (btn.classList.contains('active')) return;
+      history.pushState(null, '', '#' + btn.dataset.tab);
+      showTab(btn.dataset.tab);
     });
   });
+
+  // Back and forward buttons, or a changed address
+  window.addEventListener('popstate', () => showTab(location.hash.slice(1)));
 
   // Initialize indicator position on load
   window.addEventListener('load', () => moveIndicator(document.querySelector('.tab-btn.active')));
@@ -583,6 +596,25 @@
     if (event.pointerType === 'mouse' && lightbox.classList.contains('zoomed')) panTo(event);
   });
 
+  // Swipe left or right to change photos, unless zoomed in, where dragging moves the photo
+  let swipeStart = null;
+
+  lightboxStage.addEventListener('touchstart', event => {
+    const zoomed = lightbox.classList.contains('zoomed') || (window.visualViewport && visualViewport.scale > 1.01);
+    swipeStart = event.touches.length === 1 && !zoomed ? event.touches[0] : null;
+  }, { passive: true });
+
+  lightboxStage.addEventListener('touchend', event => {
+    if (!swipeStart) return;
+    const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+    const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+    swipeStart = null;
+    // Ignore taps and mostly vertical drags
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) showPhoto(currentPhoto + (dx < 0 ? 1 : -1));
+  });
+
+  lightboxStage.addEventListener('touchcancel', () => { swipeStart = null; });
+
   // Clicking the background closes it; Esc is handled by <dialog>
   lightboxStage.addEventListener('click', event => {
     if (event.target === lightboxStage) lightbox.close();
@@ -593,6 +625,9 @@
     if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
     if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
   });
+
+  // Open the tab named in the address, or Street if there is none
+  showTab(location.hash.slice(1));
 </script>
 
 </body>
